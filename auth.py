@@ -41,7 +41,7 @@ def decode_token(token: str) -> str | None:
         return None
 
 
-async def get_api_key(
+def get_api_key(
     x_api_key: str | None = Header(None, alias="X-Api-Key"),
     api_key: str | None = Query(None, alias="api_key"),
 ) -> APIKey:
@@ -57,7 +57,7 @@ async def get_api_key(
         return ak
 
 
-async def get_current_user(
+def get_current_user(
     authorization: str | None = Header(None),
     x_api_key: str | None = Header(None, alias="X-Api-Key"),
     api_key: str | None = Query(None, alias="api_key"),
@@ -80,7 +80,7 @@ async def get_current_user(
     # Fall back to API key
     key = x_api_key or api_key
     if key:
-        ak = await get_api_key(x_api_key=x_api_key or key, api_key=None)
+        ak = get_api_key(x_api_key=x_api_key or key, api_key=None)
         if ak and ak.user_id:
             with get_db() as db:
                 user = db.query(User).filter(User.id == ak.user_id).first()

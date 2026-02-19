@@ -13,7 +13,7 @@ class RegisterRequest(BaseModel):
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(..., min_length=1, max_length=100)
 
 
 class TokenResponse(BaseModel):
@@ -54,7 +54,7 @@ class GameOut(BaseModel):
 class NPCBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=255)
     slug: str = Field(..., min_length=1, max_length=100, pattern=r"^[a-z0-9_-]+$")
-    system_prompt: str = Field(..., min_length=1)
+    system_prompt: str = Field(..., min_length=1, max_length=8192)
 
 
 class NPCCreate(NPCBase):
@@ -64,7 +64,7 @@ class NPCCreate(NPCBase):
 class NPCUpdate(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=255)
     slug: str | None = Field(None, min_length=1, max_length=100, pattern=r"^[a-z0-9_-]+$")
-    system_prompt: str | None = Field(None, min_length=1)
+    system_prompt: str | None = Field(None, min_length=1, max_length=8192)
 
 
 class NPCOut(BaseModel):

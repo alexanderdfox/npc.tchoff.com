@@ -6,9 +6,9 @@
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env   # Edit and add XAI_API_KEY
-python -m scripts.seed # Demo user (demo@tchoff.com / demo123) + dev API key
-python main.py         # or: uvicorn main:app --reload
+cp .env.example .env   # Edit and add XAI_API_KEY (optional for chat)
+python -m scripts.seed  # Demo user (demo@tchoff.com / demo123) + dev API key
+DEBUG=true python main.py   # or: uvicorn main:app --reload (DEBUG skips JWT secret check)
 ```
 
 Open [http://localhost:8000](http://localhost:8000) for the chat UI, [http://localhost:8000/docs](http://localhost:8000/docs) for API docs.

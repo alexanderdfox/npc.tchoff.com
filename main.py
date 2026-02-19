@@ -15,6 +15,7 @@ except ImportError:
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from config import CORS_ORIGINS, DEBUG, JWT_SECRET_INSECURE
 from database import get_db
@@ -26,6 +27,20 @@ app = FastAPI(
     description="NPC dialogue for games — powered by Grok. tchoff.com",
     version="1.0.0",
 )
+
+# Security headers
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if not DEBUG:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        return response
+
+app.add_middleware(SecurityHeadersMiddleware)
 
 # CORS: "*" + credentials is insecure; use explicit origins in production
 _cors_wildcard = not CORS_ORIGINS or (len(CORS_ORIGINS) == 1 and CORS_ORIGINS[0] == "*")
@@ -43,6 +58,7 @@ app.include_router(games.router, prefix="/api")
 app.include_router(npcs.router, prefix="/api")
 app.include_router(public.router, prefix="/api")
 app.include_router(chat.router, prefix="/api")
+
 
 @app.on_event("startup")
 def startup():

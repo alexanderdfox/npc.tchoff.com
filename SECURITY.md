@@ -18,14 +18,24 @@
 
 ## Rate limiting
 
-- **Chat**: 30 requests/minute per IP (in-memory). Use Redis for multi-instance.
-- **Auth**: Consider adding rate limits to `/auth/login` and `/auth/register` to prevent brute force.
+- **Chat**: 30 requests/minute per user (in-memory). Use Redis for multi-instance.
+- **Auth**: 10 attempts per 5 minutes per IP for login/register.
 
 ## Input validation
 
 - Pydantic schemas validate all API inputs.
 - Slugs: `[a-z0-9_-]+` only.
 - Message/history: Max 4096 chars per message, 20 history items.
+- NPC system_prompt: Max 8192 chars.
+- Login password: Max 200 chars.
+
+## Security headers
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `X-XSS-Protection: 1; mode=block`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Strict-Transport-Security` (HSTS) when `DEBUG=false`
 
 ## Reporting
 

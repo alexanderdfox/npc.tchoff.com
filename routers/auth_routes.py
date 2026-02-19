@@ -1,20 +1,26 @@
 """
-Auth routes: register, login, me.
+Auth routes: register, login, me. Rate limited.
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from auth import create_token, get_current_user, hash_password, verify_password
 from database import get_db
 from models import User
+from rate_limit import check_auth_rate
 from schemas import LoginRequest, RegisterRequest
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+def _client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
 @router.post("/register")
-def register(data: RegisterRequest):
-    """Create a new user account."""
+def register(data: RegisterRequest, request: Request):
+    """Create a new user account. Rate limited."""
+    check_auth_rate(_client_ip(request))
     with get_db() as db:
         existing = db.query(User).filter(User.email == data.email).first()
         if existing:
@@ -31,8 +37,9 @@ def register(data: RegisterRequest):
 
 
 @router.post("/login")
-def login(data: LoginRequest):
-    """Log in and get a JWT token."""
+def login(data: LoginRequest, request: Request):
+    """Log in and get a JWT token. Rate limited."""
+    check_auth_rate(_client_ip(request))
     with get_db() as db:
         user = db.query(User).filter(User.email == data.email).first()
         if not user or not verify_password(data.password, user.password_hash):

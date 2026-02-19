@@ -17,8 +17,8 @@ API_KEY_QUERY = "api_key"  # fallback for GET requests
 # xAI Grok
 XAI_API_KEY = os.getenv("XAI_API_KEY")
 GROK_MODEL = os.getenv("GROK_MODEL", "grok-2-1212")
-GROK_MAX_TOKENS = int(os.getenv("GROK_MAX_TOKENS", "256"))
-GROK_TEMPERATURE = float(os.getenv("GROK_TEMPERATURE", "0.8"))
+GROK_MAX_TOKENS = min(max(1, int(os.getenv("GROK_MAX_TOKENS", "256"))), 4096)
+GROK_TEMPERATURE = min(max(0.0, float(os.getenv("GROK_TEMPERATURE", "0.8"))), 2.0)
 
 # App
 DEBUG = os.getenv("DEBUG", "false").lower() in ("1", "true", "yes")
