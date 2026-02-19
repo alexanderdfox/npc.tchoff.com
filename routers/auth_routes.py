@@ -18,7 +18,7 @@ def register(data: RegisterRequest):
     with get_db() as db:
         existing = db.query(User).filter(User.email == data.email).first()
         if existing:
-            raise HTTPException(status_code=409, detail="Email already registered")
+            raise HTTPException(status_code=409, detail="An account with this email already exists")
         user = User(
             email=data.email,
             password_hash=hash_password(data.password),

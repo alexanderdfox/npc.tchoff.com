@@ -79,7 +79,7 @@ class NPCOut(BaseModel):
 # --- Chat (public, no auth) ---
 class ChatMessage(BaseModel):
     role: str = Field(..., pattern="^(user|assistant)$")
-    content: str
+    content: str = Field(..., max_length=4096)
 
 
 class ChatRequest(BaseModel):

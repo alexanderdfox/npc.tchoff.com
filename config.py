@@ -22,9 +22,15 @@ GROK_TEMPERATURE = float(os.getenv("GROK_TEMPERATURE", "0.8"))
 
 # App
 DEBUG = os.getenv("DEBUG", "false").lower() in ("1", "true", "yes")
-CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*").split(",")
+CORS_ORIGINS_RAW = os.getenv("CORS_ORIGINS", "*").strip()
+CORS_ORIGINS = [o.strip() for o in CORS_ORIGINS_RAW.split(",") if o.strip()]
 
-# JWT (set JWT_SECRET in production!)
+# JWT - MUST set JWT_SECRET in production (min 32 chars)
 JWT_SECRET = os.getenv("JWT_SECRET", "dev-secret-change-in-production")
+JWT_SECRET_INSECURE = len(JWT_SECRET) < 32 or JWT_SECRET == "dev-secret-change-in-production"
+
+# Rate limiting (chat endpoint)
+CHAT_RATE_LIMIT = int(os.getenv("CHAT_RATE_LIMIT", "30"))
+CHAT_RATE_WINDOW = int(os.getenv("CHAT_RATE_WINDOW", "60"))
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_HOURS = 24 * 7  # 7 days

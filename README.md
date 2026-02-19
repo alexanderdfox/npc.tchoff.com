@@ -55,7 +55,9 @@ tchoff/
 ### Public (no auth)
 - `GET /api/public/games` — List all games
 - `GET /api/public/npcs?game_id=slug` — List NPCs for a game
-- `POST /api/chat` — Chat with an NPC
+
+### Chat (auth required)
+- `POST /api/chat` — Chat with an NPC (JWT or X-Api-Key)
 
 ### Auth
 - `POST /api/auth/register` — Create account (`email`, `password`)
@@ -103,6 +105,10 @@ curl -X POST http://localhost:8000/api/games/my-rpg/npcs \
 | `XAI_API_KEY` | Yes (for chat) | xAI API key from [console.x.ai](https://console.x.ai) |
 | `DATABASE_URL` | No | Defaults to SQLite in `./data/tchoff.db` |
 | `PORT` | No | Default 8000 |
-| `JWT_SECRET` | Yes (prod) | Secret for JWT signing |
+| `JWT_SECRET` | Yes (prod) | Min 32 chars; generate with `secrets.token_urlsafe(32)` |
 | `CORS_ORIGINS` | No | Comma-separated origins (default `*`) |
 | `DEBUG` | No | Enable reload (default false) |
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for production hardening and vulnerability reporting.

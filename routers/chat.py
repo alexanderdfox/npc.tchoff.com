@@ -1,24 +1,32 @@
 """
-Chat with NPCs. Public endpoint - no auth required.
+Chat with NPCs. Requires authentication (JWT or API key). Rate limited.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from openai import OpenAI
 
+from auth import get_current_user
 from config import XAI_API_KEY, GROK_MODEL, GROK_MAX_TOKENS, GROK_TEMPERATURE
 from database import get_db
-from models import Game, NPC
+from models import Game, NPC, User
+from rate_limit import check_chat_rate
 from schemas import ChatRequest, ChatResponse
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
+def _client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
 @router.post("", response_model=ChatResponse)
-def chat(data: ChatRequest):
+def chat(data: ChatRequest, request: Request, user: User = Depends(get_current_user)):
     """
     Send a message to an NPC and get a Grok-generated reply.
-    Public - no authentication required.
+    Requires authentication. Rate limited (30/min per user).
     """
+    check_chat_rate(user.id)
+
     if not XAI_API_KEY:
         raise HTTPException(
             status_code=503,

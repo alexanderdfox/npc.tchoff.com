@@ -20,6 +20,7 @@
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
       <a href="#api">API</a>
       <a href="#console">Try it</a>
       <a href="/docs" target="_blank" rel="noopener">Docs →</a>
@@ -58,6 +59,51 @@
         <span class="feature-icon">⚡</span>
         <h3>REST API</h3>
         <p>Simple endpoints. JWT or API key auth. Integrate into any stack.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing-section" id="pricing">
+    <h2 class="section-title">Pricing</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3 class="pricing-name">Free</h3>
+        <div class="pricing-price"><span class="pricing-amount">$0</span><span class="pricing-period">/month</span></div>
+        <p class="pricing-desc">Get started, no credit card required</p>
+        <ul class="pricing-features">
+          <li>Up to 5 games</li>
+          <li>Up to 50 NPCs total</li>
+          <li>1,000 chat messages/month</li>
+          <li>REST API access</li>
+        </ul>
+        <button type="button" class="btn-pricing" data-tier="free">Get started</button>
+      </div>
+      <div class="pricing-card pricing-card-featured">
+        <span class="pricing-badge">Popular</span>
+        <h3 class="pricing-name">Pro</h3>
+        <div class="pricing-price"><span class="pricing-amount">$29</span><span class="pricing-period">/month</span></div>
+        <p class="pricing-desc">For indie devs and small teams</p>
+        <ul class="pricing-features">
+          <li>Unlimited games</li>
+          <li>Unlimited NPCs</li>
+          <li>50,000 chat messages/month</li>
+          <li>API keys + JWT auth</li>
+          <li>Priority support</li>
+        </ul>
+        <button type="button" class="btn-pricing btn-pricing-primary" data-tier="pro">Start free trial</button>
+      </div>
+      <div class="pricing-card">
+        <h3 class="pricing-name">Enterprise</h3>
+        <div class="pricing-price"><span class="pricing-amount">Custom</span></div>
+        <p class="pricing-desc">Scale on your terms</p>
+        <ul class="pricing-features">
+          <li>Everything in Pro</li>
+          <li>Custom message limits</li>
+          <li>Dedicated support</li>
+          <li>SLA & compliance</li>
+        </ul>
+        <button type="button" class="btn-pricing" data-tier="enterprise">Contact sales</button>
       </div>
     </div>
   </section>
@@ -103,7 +149,7 @@
     <h2 class="section-title">Console</h2>
     <div class="app">
       <header class="app-header">
-        <p class="app-subtitle">Chat with NPCs — try the demo or log in to use your games</p>
+        <p class="app-subtitle">Chat with NPCs — log in required</p>
         <div class="game-tabs-row">
           <div class="game-tabs" id="gameTabs"></div>
           <button type="button" class="btn-new-game" id="newGameBtn" title="Create game">+ New game</button>

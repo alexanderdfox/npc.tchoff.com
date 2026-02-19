@@ -267,6 +267,13 @@ function addLoadingDots() {
 async function sendMessage(text) {
   if (!currentGame || !currentNpc || !text.trim()) return;
 
+  if (!currentUser) {
+    elements.messageInput.value = text.trim();  // Keep their text
+    addMessage("assistant", "Log in to chat with NPCs.");
+    openAuthModal("login");
+    return;
+  }
+
   const message = text.trim();
   elements.messageInput.value = "";
   addMessage("user", message);
@@ -278,7 +285,7 @@ async function sendMessage(text) {
   try {
     const res = await fetch(`${API_BASE}/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify({
         game_id: currentGame.id,
         npc_id: currentNpc.id,
@@ -288,6 +295,13 @@ async function sendMessage(text) {
     });
     const data = await res.json();
 
+    if (res.status === 401) {
+      setToken(null);
+      updateAuthUI(null);
+      addMessage("assistant", "Session expired. Log in again to chat.");
+      openAuthModal("login");
+      return;
+    }
     if (!res.ok) throw new Error(data.detail || data.error || "Request failed");
 
     addMessage("assistant", data.reply);
@@ -393,6 +407,15 @@ async function init() {
 
   elements.heroSignUpBtn?.addEventListener("click", () => openAuthModal("register"));
   bindNavAuth();
+
+  document.querySelectorAll(".btn-pricing[data-tier='free'], .btn-pricing[data-tier='pro']").forEach((btn) => {
+    btn.addEventListener("click", () => openAuthModal("register"));
+  });
+  document.querySelectorAll(".btn-pricing[data-tier='enterprise']").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.location.href = "mailto:sales@tchoff.com?subject=Enterprise%20inquiry";
+    });
+  });
 
   elements.apiBaseUrl.textContent = `${apiOrigin()}/api`;
 
